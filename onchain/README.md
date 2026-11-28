@@ -4,31 +4,63 @@ This standalone Hardhat 3 module adds an optional, publisher-controlled, read-on
 
 **Status: Deployed and exercised on QoreChain Diana testnet.** The Solidity publisher contract is `0x457962c68d6F3BeaAdAF47456402F57Fb40Fc6BF` (EVM chain ID `9800`); a live UI-requested report attestation was confirmed on **28 November 2026**. Before any testnet EVM transaction, a coin-60 (Ethereum-derived) account needs a registered ML-DSA-87 key and a hybrid-signed EVM window. A standard coin-118-only `qor1` treasury account is not interchangeable with an EVM signing account.
 
-## Official scaffolder and equivalent onchain workspace
+## Official scaffolder and active onchain implementation
 
-QoreSentinel keeps **one authoritative Hardhat project in `onchain/`**. The QoreChain official Hardhat starter (`create-qorechain-dapp@0.14.0`) was generated on 28 November 2026 in a temporary `qs-scaffold/` directory to compare project wiring with our already-working attestation module:
+The repository retains **both** the original output of the official QoreChain Hardhat CLI in [`qs-scaffold/`](../qs-scaffold/README.md) and QoreSentinel's live product implementation in **`onchain/`**. We generated the starter on 28 November 2026:
 
 ```bash
 npx create-qorechain-dapp@0.14.0 qs-scaffold --template hardhat --network testnet --package-manager pnpm
 ```
 
-Comparison: the generated starter has `contracts/Counter.sol`, `ignition/modules/Counter.ts`, `test/Counter.ts` and `scripts/window.ts`; this module has `contracts/QoreSentinelAttestation.sol`, its Ignition module and tests, a related `scripts/window.ts`, plus `scripts/attest.ts` and `scripts/verify-hybrid.ts`. Both use Hardhat 3, `@qorechain/sdk` and `@qorechain/evm` 0.14.x, with Diana EVM chain ID `9800`. The generated starter also configures the `9801` mainnet, which is **intentionally absent** from this testnet-only deployment module.
+The active project *predates* this CLI run, and its `scripts/window.ts` was adapted from the official [Workshop 1 Apache-2.0 helper](UPSTREAM_LICENSE). Both projects follow the same Hardhat 3, viem, Ignition, QoreChain SDK v0.14.x and Diana chain `9800` approach. Their roles are different:
 
-The attestation project **predates** the CLI generation and follows QoreChain's published Workshop 1 wiring; its `window.ts` was adapted from the [upstream Apache-2.0 workshop](UPSTREAM_LICENSE). We do **not** claim the existing contract was originally created by the scaffolder. The [Git commit containing the original generated `qs-scaffold/` files](https://github.com/rocknwa/qoresentinel/commit/ca6e9bc6a49008686cfdcc43647da39603ba074e) provides reproducible source evidence of the later scaffold-generation comparison; the duplicate working directory is deliberately omitted from the final repository. Structural equivalence and a recorded command alone do not guarantee hackathon judges will consider the scaffold requirement met.
+| Area | Generated `qs-scaffold/` (reference) | Active `onchain/` (used in production testnet demo) |
+| --- | --- | --- |
+| Contract | `Counter.sol` sample | `QoreSentinelAttestation.sol` |
+| Ignition deploy module | `Counter.ts` | `QoreSentinelAttestation.ts` |
+| Tests | Counter unit tests | Publisher access, report digest and attestation tests |
+| SDK / EVM package | `@qorechain/sdk`, `@qorechain/evm` | Same SDK / EVM package family |
+| Hybrid authorization | `scripts/window.ts` with registered ML-DSA-87 key and hybrid-signed `openEvmWindowMsg` | Adapted `scripts/window.ts`; hosted Python SDK worker opens contract-scoped hybrid EVM windows before publishing |
+| Network | Diana `9800` plus sample mainnet `9801` config | Diana `9800` only |
+| Additional functionality | Starter example | `scripts/attest.ts`, `scripts/verify-hybrid.ts`, FastAPI publishing and UI-driven contract verification |
 
-### Official starter workflow mapped to `onchain/`
+### Hybrid-signature and EVM transaction evidence
 
-| Official scaffold command | Equivalent maintained QoreSentinel command |
+The actual signing and publishing flow demonstrates why the official starter's hybrid-window architecture matters:
+
+1. **PQC registration:** Register the EVM/coin-60 publisher's ML-DSA-87 key on the native lane. The registration itself is distinct from a hybrid window-opening transaction.
+2. **Hybrid authorization:** Open an EVM authorization window using a **native transaction signed hybrid (secp256k1 + ML-DSA-87)**, rather than relying on a classical EVM private key alone. The QoreChain SDK / window helper handles this.
+3. **EVM contract write:** During the authorized window, the publisher signs and sends `attest(bytes32)` to `0x457962c68d6F3BeaAdAF47456402F57Fb40Fc6BF` (Diana `9800`).
+4. **On-chain verification:** The backend checks the EVM transaction receipt, matches the report digest stored in the contract, and shows `confirmed` / `Verified on Diana` in the audit UI.
+
+| Evidence | Confirmed testnet value |
 | --- | --- |
-| `pnpm install` | `cd onchain && npm install` |
+| Authorized EVM publisher | `0x28ae5289681319a1b0c05b3ffbbb658d15ad33e9` |
+| Native **hybrid** EVM window transaction (deployment era) | `B8F95A264E7B9CAA9F4B2D8CE60ECBEDAB238AF6315580CB93813FE0DCC17B42` |
+| Native signature result | `PQCHybridSignature` extension + `pqc_hybrid_verify=verified`, chain-reported |
+| Deployed contract | `0x457962c68d6F3BeaAdAF47456402F57Fb40Fc6BF` |
+| UI-initiated confirmed EVM attestation | `0x4ba2f6d45ce7afe5a0eef16c34f820d4528a29149890633860e38e79e9f2a958` |
+| Sample report SHA-256 | `0x5dad307f63853af2af9590c2ac3656895e1e64385603c60937264d11d653039f` |
+| Contract publication timestamp (UTC) | `2026-11-28 09:06:22` |
+
+**Evidence boundary:** The recorded native hybrid transaction is the earlier deployment-era authorization-window proof. The *separate native window-opening hash for the UI-requested attestation was not recorded here* and is not invented or conflated with the EVM receipt. User-facing QoreX wallet authentication and QoreX hybrid-proof transfers also operate on the native lane, but are not this publisher authorization transaction.
+
+### Build / run commands
+
+| CLI starter (`cd qs-scaffold`) | Active QoreSentinel (`cd onchain`) |
+| --- | --- |
+| `pnpm install` | `npm install` |
 | `pnpm build` / `pnpm test` | `npm run build` / `npm run test` |
 | `pnpm window status` | `npm run window -- status` |
 | `pnpm window recovery-code` | `npm run window -- recovery-code` |
 | `pnpm window register` | `npm run window -- register` |
 | `pnpm window open` | `npm run window -- open` |
 | `pnpm deploy:testnet` (Counter example) | `npm run deploy:testnet` (QoreSentinelAttestation) |
+| No report publisher in starter | `npm run attest -- ./report.md`; `npm run verify:hybrid -- <native-window-hash>` |
 
-The same prerequisite applies: the EVM/coin-60 publisher must have a registered ML-DSA-87 key and an active native hybrid-authorized EVM window before deploying or publishing. The window is limited by block count, transaction count, and value/fee budget; opening a new one replaces the previous window and advances the account nonce. `QORE_WINDOW_BLOCKS` and `QORE_WINDOW_TXS` control defaults, while `QORE_PQC_RECOVERY_CODE` is required with a raw `PRIVATE_KEY` unless using the compatible mnemonic path. Use only **disposable testnet credentials**, never commit `.env`, keys or recovery codes. `npm run window -- status` verifies registration and window capacity; allow the native opening transaction to settle before running Hardhat Ignition deployment.
+For `onchain/`, the same prerequisite as the starter applies: the EVM publisher must have its correct ML-DSA-87 key registered and a usable native hybrid-signed window. Windows are limited by blocks, transactions and total value/fees; opening a new one replaces the earlier window and advances the account nonce. The keys and PQC recovery code must correspond to the registered publisher. **Use disposable testnet-only credentials; never commit `.env`, private keys, or recovery codes.**
+
+The `qs-scaffold/` directory is retained to show the unmodified sample structure, **not** as a second deployment of QoreSentinel or evidence that its `Counter` contract was deployed. Our attestation contract was built before generating the starter and is not presented as CLI-generated.
 
 ## Local verification
 
