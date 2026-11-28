@@ -39,9 +39,14 @@ The actual signing and publishing flow demonstrates why the official starter's h
 | Native **hybrid** EVM window transaction (deployment era) | `B8F95A264E7B9CAA9F4B2D8CE60ECBEDAB238AF6315580CB93813FE0DCC17B42` |
 | Native signature result | `PQCHybridSignature` extension + `pqc_hybrid_verify=verified`, chain-reported |
 | Deployed contract | `0x457962c68d6F3BeaAdAF47456402F57Fb40Fc6BF` |
+| First confirmed terminal/CLI EVM attestation (27 Nov 2026) | `0xb459bf705f905e584f57e76f604373e29fca51a95892f76421b12e7eec24c3fe` — block `10857269` |
+| CLI attestation SHA-256 | `0xf64c18db2d4beeeb35c97976fc2ea8b28dd3ffee8a716fdc91c12a6768e2b0a7` |
+| CLI confirmation observed (UTC) | `2026-11-27 15:45:03` |
 | UI-initiated confirmed EVM attestation | `0x4ba2f6d45ce7afe5a0eef16c34f820d4528a29149890633860e38e79e9f2a958` |
 | Sample report SHA-256 | `0x5dad307f63853af2af9590c2ac3656895e1e64385603c60937264d11d653039f` |
 | Contract publication timestamp (UTC) | `2026-11-28 09:06:22` |
+
+**Two separate product milestones:** The 27 November manual CLI publication demonstrates `onchain/` attestation using the already deployed contract before browser automation. The 28 November UI attestation demonstrates the later FastAPI publisher and end-user flow. Their SHA-256 digests differ because these are two distinct sample reports. Both `0x...` hashes are **EVM contract transactions**, not native hybrid-signature transactions; the native hybrid authorization evidence is listed separately above.
 
 **Evidence boundary:** The recorded native hybrid transaction is the earlier deployment-era authorization-window proof. The *separate native window-opening hash for the UI-requested attestation was not recorded here* and is not invented or conflated with the EVM receipt. User-facing QoreX wallet authentication and QoreX hybrid-proof transfers also operate on the native lane, but are not this publisher authorization transaction.
 
@@ -61,6 +66,10 @@ The actual signing and publishing flow demonstrates why the official starter's h
 For `onchain/`, the same prerequisite as the starter applies: the EVM publisher must have its correct ML-DSA-87 key registered and a usable native hybrid-signed window. Windows are limited by blocks, transactions and total value/fees; opening a new one replaces the earlier window and advances the account nonce. The keys and PQC recovery code must correspond to the registered publisher. **Use disposable testnet-only credentials; never commit `.env`, private keys, or recovery codes.**
 
 The `qs-scaffold/` directory is retained to show the unmodified sample structure, **not** as a second deployment of QoreSentinel or evidence that its `Counter` contract was deployed. Our attestation contract was built before generating the starter and is not presented as CLI-generated.
+
+### Reproduce manual CLI attestation (existing contract)
+
+The manual route is available in `onchain/` using `npm run attest -- ./report.md` with a publisher key, valid ML-DSA-87 registration and sufficient authorized EVM window capacity. Preserve the *exact* report bytes when recomputing its SHA-256; a different report produces a different digest. The CLI example above is a historical transaction and should not be rerun or represented as the same digest as the UI example. The contract rejects a second publication of an already-attested digest.
 
 ## Local verification
 
