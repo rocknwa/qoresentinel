@@ -4,13 +4,31 @@ This standalone Hardhat 3 module adds an optional, publisher-controlled, read-on
 
 **Status: Deployed and exercised on QoreChain Diana testnet.** The Solidity publisher contract is `0x457962c68d6F3BeaAdAF47456402F57Fb40Fc6BF` (EVM chain ID `9800`); a live UI-requested report attestation was confirmed on **28 November 2026**. Before any testnet EVM transaction, a coin-60 (Ethereum-derived) account needs a registered ML-DSA-87 key and a hybrid-signed EVM window. A standard coin-118-only `qor1` treasury account is not interchangeable with an EVM signing account.
 
-## Official scaffolder / build provenance
+## Official scaffolder and equivalent onchain workspace
 
-The QoreChain official scaffold is `create-qorechain-dapp@0.14.0` with the Hardhat template:
-```sh
+QoreSentinel keeps **one authoritative Hardhat project in `onchain/`**. The QoreChain official Hardhat starter (`create-qorechain-dapp@0.14.0`) was generated on 28 November 2026 in a temporary `qs-scaffold/` directory to compare project wiring with our already-working attestation module:
+
+```bash
 npx create-qorechain-dapp@0.14.0 qs-scaffold --template hardhat --network testnet --package-manager pnpm
 ```
-Compare generated files to this `onchain/` workspace and retain its official `window.ts` window flow. This project's Hardhat wiring follows the published Workshop 1 template; the window helper is adapted from the upstream Apache-2.0 example (see [UPSTREAM_LICENSE](UPSTREAM_LICENSE)). **Merely recording the command is not proof the official scaffolder was executed**. Successful deployment alone does not establish this hackathon requirement; execute the scaffold command and preserve the generated project, CLI output or other reproducible evidence for the jury.
+
+Comparison: the generated starter has `contracts/Counter.sol`, `ignition/modules/Counter.ts`, `test/Counter.ts` and `scripts/window.ts`; this module has `contracts/QoreSentinelAttestation.sol`, its Ignition module and tests, a related `scripts/window.ts`, plus `scripts/attest.ts` and `scripts/verify-hybrid.ts`. Both use Hardhat 3, `@qorechain/sdk` and `@qorechain/evm` 0.14.x, with Diana EVM chain ID `9800`. The generated starter also configures the `9801` mainnet, which is **intentionally absent** from this testnet-only deployment module.
+
+The attestation project **predates** the CLI generation and follows QoreChain's published Workshop 1 wiring; its `window.ts` was adapted from the [upstream Apache-2.0 workshop](UPSTREAM_LICENSE). We do **not** claim the existing contract was originally created by the scaffolder. The [Git commit containing the original generated `qs-scaffold/` files](https://github.com/rocknwa/qoresentinel/commit/ca6e9bc6a49008686cfdcc43647da39603ba074e) provides reproducible source evidence of the later scaffold-generation comparison; the duplicate working directory is deliberately omitted from the final repository. Structural equivalence and a recorded command alone do not guarantee hackathon judges will consider the scaffold requirement met.
+
+### Official starter workflow mapped to `onchain/`
+
+| Official scaffold command | Equivalent maintained QoreSentinel command |
+| --- | --- |
+| `pnpm install` | `cd onchain && npm install` |
+| `pnpm build` / `pnpm test` | `npm run build` / `npm run test` |
+| `pnpm window status` | `npm run window -- status` |
+| `pnpm window recovery-code` | `npm run window -- recovery-code` |
+| `pnpm window register` | `npm run window -- register` |
+| `pnpm window open` | `npm run window -- open` |
+| `pnpm deploy:testnet` (Counter example) | `npm run deploy:testnet` (QoreSentinelAttestation) |
+
+The same prerequisite applies: the EVM/coin-60 publisher must have a registered ML-DSA-87 key and an active native hybrid-authorized EVM window before deploying or publishing. The window is limited by block count, transaction count, and value/fee budget; opening a new one replaces the previous window and advances the account nonce. `QORE_WINDOW_BLOCKS` and `QORE_WINDOW_TXS` control defaults, while `QORE_PQC_RECOVERY_CODE` is required with a raw `PRIVATE_KEY` unless using the compatible mnemonic path. Use only **disposable testnet credentials**, never commit `.env`, keys or recovery codes. `npm run window -- status` verifies registration and window capacity; allow the native opening transaction to settle before running Hardhat Ignition deployment.
 
 ## Local verification
 
