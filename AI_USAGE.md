@@ -36,6 +36,12 @@ Provider selection depends on available credentials, model availability and runt
 
 The specific model used may change as providers update their offerings.
 
+### Current inference and planned Claude upgrade
+
+The **current Diana testnet deployment uses cost-conscious/free-tier model providers** for the multi-agent audit workflow, as permitted by configured credentials. The code already includes an Anthropic integration path, but **production use of the paid Claude API as the primary inference provider is planned, not the current deployed operating mode**.
+
+The [roadmap](ROADMAP.md) calls for updating and validating the Anthropic adapter against a supported Claude model; moving the twelve specialists and final judge to paid Claude inference; setting explicit request budgets and monitoring; and evaluating model output against reproducible smart-contract benchmarks. A stronger model is not a substitute for exploit reproduction, independent checks or human review.
+
 ### AI Security Assistant
 
 QoreSentinel also provides an AI-powered security assistant that helps users understand their projects and audit results. Its purpose is to provide contextual explanations and additional security insight based on available project information.

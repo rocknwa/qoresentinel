@@ -9,7 +9,16 @@ With **12 specialist security agents and a final judge**, QoreSentinel analyzes 
 From source submission to security reporting, cryptographic inventory, and on-chain verification, QoreSentinel gives builders a connected view of their contracts.
 
 **Application:** https://qoresentinel.vercel.app  
-**Network:** QoreChain Diana testnet (`qorechain-diana`, EVM chain ID `9800`)
+**Network:** QoreChain Diana testnet (`qorechain-diana`, EVM chain ID `9800`)  
+**Demo video:** [QoreSentinel end-to-end walkthrough](https://youtu.be/CSMvaQGLfg0)
+
+## Current status: working end-to-end on Diana testnet
+
+**QoreSentinel is a functioning end-to-end dApp on QoreChain Diana testnet, not a static prototype.** The deployed Next.js workspace, FastAPI service, persistent PostgreSQL storage and QoreChain integrations are connected and operational. A completed wallet-authenticated audit was successfully requested and attested from the web interface, with its SHA-256 report digest confirmed on-chain on **28 November 2026** (transaction evidence below).
+
+A developer can connect QoreX (with install guidance when the extension is missing), handle wallet unlock or network selection, and follow low-balance faucet guidance; submit Solidity source; run the twelve-specialist audit with final synthesis; inspect and revisit the report and related discussion; run an independent QoreScan PQC inventory and export a CycloneDX 1.6 CBOM; and request an on-chain report attestation whose status is read back from Diana. The workspace also implements server-enforced audit entitlements and a testnet fUSD checkout path with on-chain payment verification.
+
+**This is end-to-end testnet functionality.** Mainnet migration, production-grade key custody, and the planned paid Claude-based inference upgrade are *next-stage roadmap items*, not features already deployed to mainnet. See [Roadmap](ROADMAP.md) for the migration and quality milestones.
 
 ## What QoreSentinel delivers
 
@@ -178,6 +187,17 @@ The Next.js frontend manages navigation, contract submission, wallet interaction
 | `backend/tests/` | Authentication, billing, job history, direct API authorization, PQC, wallet session, scanner and attestation regression tests. |
 | [`onchain/`](onchain/README.md) | Deployed Solidity attestation contract, Hardhat tests, hybrid-window scripts, deployment instructions and on-chain evidence. |
 
+
+## Roadmap: Claude-powered auditing and QoreChain mainnet
+
+QoreSentinel's next stage is to take the **working end-to-end Diana testnet application** toward a production-ready mainnet service. Current feature completion on testnet should not be confused with mainnet deployment or guaranteed audit accuracy.
+
+1. **Upgrade AI inference to Anthropic Claude.** Move the specialist agents and final judge from the currently used free-tier inference endpoints to a supported, paid **Claude API** model as the primary provider. The backend already has an Anthropic adapter; production adoption includes updating the model/API integration, configuring credentials and limits, and benchmarking against the existing free-provider pipeline.
+2. **Increase audit reliability.** Benchmark against known vulnerable and fixed Solidity contracts, strengthen false-positive filtering, add reproducible exploit tests and regression cases, and introduce a second-pass review for high-severity findings. Keep the reported evidence separate from independently verified exploits.
+3. **Harden the application for production.** Perform independent security review of the API, wallet authentication, smart contracts, on-chain publication worker and payment flow; upgrade publisher key custody and observability; run stress, recovery and end-to-end tests.
+4. **Migrate to QoreChain mainnet.** Validate QoreX and hybrid-signing behavior on mainnet, deploy and verify a new production attestation contract, configure network-specific RPCs, addresses, fees and explorers, and transition wallet, subscription and payment flows away from testnet-only faucet and fUSD assumptions. Publish new mainnet evidence only after successful verification.
+
+**Full implementation roadmap:** [ROADMAP.md](ROADMAP.md). No mainnet deployment or Claude-powered production audit is claimed as complete today.
 
 ## Security and access
 
