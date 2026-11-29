@@ -523,6 +523,7 @@ function renderAuditAttestation(){if(!audit||audit.status!=='completed')return n
  </div>)}</div>}
  {moreAudits&&<button className="secondary history-load-more" disabled={loadingHistory} onClick={loadMoreAudits}>Load more audits</button>}
  </section></>}
+ {view==='audit-history'&&<section className="panel" style={{marginTop:20}}><div className="panel-head"><div><span className="eyebrow">PUBLIC SAMPLE AUDITS</span><h2>Browse report examples</h2></div><Status tone="cyan">NO AI TOKENS</Status></div><p className="plain-copy">Explore read-only public report examples without a new AI request. These are separate from your private wallet-owned history.</p><a className="secondary" href="/examples" style={{marginTop:15}}>Open sample gallery <ArrowRight size={14}/></a></section>}
  {view==='transaction-history'&&<><Header kicker="WALLET / ACTIVITY" title="Transaction history" sub="Confirmed QoreSentinel login, hybrid-proof, and subscription transactions linked to this wallet." action={<button className="secondary" onClick={refreshTransactions}><RefreshCcw size={15}/> Refresh</button>}/>
  {loadHistoryError&&<div role="alert" className="alert">{loadHistoryError}</div>}
  <section className="panel"><div className="panel-head"><h2>Verified on-chain activity</h2><Status tone="cyan">{transactions.length} records</Status></div>

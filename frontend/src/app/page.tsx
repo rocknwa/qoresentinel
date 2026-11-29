@@ -68,7 +68,7 @@ export default function LandingPage() {
         <nav className="lp-nav" aria-label="Main navigation">
           <a href="#capabilities">Capabilities</a>
           <a href="#how-it-works">How it works</a>
-          <a href="#proof">On-chain proof</a>
+          <a href="#proof">On-chain proof</a><Link href="/examples">Example reports</Link>
         </nav>
         <div className="lp-header-actions">
           <Link className="lp-header-login" href="/overview">Open workspace</Link>
@@ -85,7 +85,7 @@ export default function LandingPage() {
           <p className="lp-hero-lede">AI-powered Solidity audits. Post-quantum readiness. Verifiable on-chain evidence. <strong>One powerful security workspace.</strong></p>
           <div className="lp-hero-actions">
             <Link className="lp-btn lp-btn-primary" href="/new-audit">Start your audit <ArrowUpRight size={19}/></Link>
-            <a className="lp-btn lp-btn-outline" href="#how-it-works">Explore how it works <ArrowRight size={18}/></a>
+            <a className="lp-btn lp-btn-outline" href="#how-it-works">Explore how it works <ArrowRight size={18}/></a><Link className="lp-btn lp-btn-outline" href="/examples">View sample reports <FileCode2 size={18}/></Link>
           </div>
           <div className="lp-hero-trust">
             <span><CheckCircle2 size={16}/> Wallet-connected</span>
@@ -172,7 +172,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="lp-section lp-process" id="how-it-works">
+      <section className="lp-section lp-wrap" id="samples"><div className="lp-section-head"><div><div className="lp-section-kicker"><span/> SAMPLE SECURITY REPORTS</div><h2>See what an audit<br/><span>looks like.</span></h2></div><p>Explore two read-only report examples, without a wallet or AI token usage. One is curated from a real audit; the other is a clearly labeled illustration.</p></div><Link className="lp-btn lp-btn-outline" href="/examples">Explore sample reports <ArrowUpRight size={18}/></Link></section><section className="lp-section lp-process" id="how-it-works">
         <div className="lp-wrap">
           <div className="lp-section-head lp-section-head-center"><div><div className="lp-section-kicker"><span/> THE WORKFLOW</div><h2>From source code<br/><span>to security confidence.</span></h2></div><p>Move from your Solidity source to structured analysis and independently checkable report evidence in four clear steps.</p></div>
           <div className="lp-steps">
@@ -208,6 +208,6 @@ export default function LandingPage() {
       </section>
     </main>
 
-    <footer className="lp-footer"><div className="lp-wrap lp-footer-inner"><div><Brand compact/><p>Security intelligence for the next generation of on-chain builders.</p></div><div className="lp-footer-links"><a href="#capabilities">Capabilities</a><a href="#how-it-works">How it works</a><Link href="/overview">Workspace</Link><a href="https://github.com/rocknwa/qoresentinel" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div></div><div className="lp-wrap lp-footer-bottom"><span>© 2026 QoreSentinel. Independent project.</span><span>AI-assisted security analysis requires independent verification. Diana testnet assets have no real monetary value.</span></div></footer>
+    <footer className="lp-footer"><div className="lp-wrap lp-footer-inner"><div><Brand compact/><p>Security intelligence for the next generation of on-chain builders.</p></div><div className="lp-footer-links"><a href="#capabilities">Capabilities</a><a href="#how-it-works">How it works</a><Link href="/overview">Workspace</Link><Link href="/examples">Sample reports</Link><a href="https://github.com/rocknwa/qoresentinel" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div></div><div className="lp-wrap lp-footer-bottom"><span>© 2026 QoreSentinel. Independent project.</span><span>AI-assisted security analysis requires independent verification. Diana testnet assets have no real monetary value.</span></div></footer>
   </div>;
 }
