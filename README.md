@@ -20,6 +20,10 @@ A developer can connect QoreX (with install guidance when the extension is missi
 
 **This is end-to-end testnet functionality.** Mainnet migration, production-grade key custody, and the planned paid Claude-based inference upgrade are *next-stage roadmap items*, not features already deployed to mainnet. See [Roadmap](ROADMAP.md) for the migration and quality milestones.
 
+## Public sample reports
+
+QoreSentinel provides a [public, read-only sample gallery](https://qoresentinel.vercel.app/examples) with two downloadable example audit reports. One is an annotated excerpt of an actual CommunityGrantVault AI run; the other is an explicitly illustrative SimpleEscrow report, not a historical model result. Visitors do not need a wallet, audit credits or AI tokens. Private audit history remains protected.
+
 ## What QoreSentinel delivers
 
 | Workspace capability | What happens | What the user receives |
