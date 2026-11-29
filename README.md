@@ -68,6 +68,18 @@ is evidence of timestamped report bytes—not proof that AI findings are true.
 The implementation applies a three-distinct-attestation daily wallet limit,
 idempotent requests and bounded fees.
 
+**Earlier CLI attestation (27 November 2026):** Before automated publication was added to the browser, the `onchain/` terminal workflow successfully published a separate report fingerprint using the existing `QoreSentinelAttestation` contract.
+
+| CLI testnet evidence | Value |
+| --- | --- |
+| Report SHA-256 | `0xf64c18db2d4beeeb35c97976fc2ea8b28dd3ffee8a716fdc91c12a6768e2b0a7` |
+| Confirmed EVM attestation transaction | `0xb459bf705f905e584f57e76f604373e29fca51a95892f76421b12e7eec24c3fe` |
+| Block | `10857269` |
+| CLI confirmation observed (UTC) | `2026-11-27 15:45:03` |
+| Published via | Manual terminal/CLI attestation workflow in `onchain/` |
+
+**This CLI report digest differs from the later UI report digest** (`0x5dad307f63853af2af9590c2ac3656895e1e64385603c60937264d11d653039f`); they are two distinct testnet attestation records, not duplicate submissions of the same report. Both contract writes use an authorized EVM publisher and depend on QoreChain's native hybrid EVM-window workflow. The EVM transaction hashes themselves are not the native hybrid-signed authorization hashes.
+
 #### Verified live attestation (28 November 2026)
 
 The **wallet-authenticated web interface** successfully requested publication of a completed audit. QoreSentinel's backend publisher submitted the report digest and the application subsequently displayed **`confirmed`** and **`Verified on Diana`**, with an on-chain publication timestamp.
@@ -107,6 +119,32 @@ An authenticated browser session can be restored after refresh through a secure,
 The billing screen retrieves the server-defined testnet fUSD amount and treasury destination before requesting a QoreX-approved transfer. The resulting transaction hash is associated with a pending payment intent, enabling seamless checkout recovery after a page refresh.
 
 On-chain settlement verification matches the sender, treasury, denomination, exact amount, memo, hybrid-signature verification, and confirmation depth. Once verified, the payment activates 30 days of Pro access on the Diana testnet.
+
+
+## Official QoreChain scaffolder and hybrid-signature integration
+
+QoreSentinel includes the official Hardhat starter generated with **`create-qorechain-dapp@0.14.0`** for QoreChain Diana. The generated example remains in [`qs-scaffold/`](qs-scaffold/README.md) for reproducibility and jury inspection, while [`onchain/`](onchain/README.md) remains our **actual deployed smart-contract project**.
+
+```bash
+npx create-qorechain-dapp@0.14.0 qs-scaffold --template hardhat --network testnet --package-manager pnpm
+```
+
+The active `onchain/` project was implemented before this CLI run, drawing on the official Workshop 1 structure and hybrid-window helper. The comparison confirms that it uses the same core stack and workflow—not that the existing contract was originally created by the CLI:
+
+| Official starter feature | How QoreSentinel uses it |
+| --- | --- |
+| Hardhat 3 + viem + Ignition | Compiles, tests, and deploys `QoreSentinelAttestation.sol` on Diana |
+| `@qorechain/sdk` + `@qorechain/evm` | Integrates QoreChain native and EVM account/window operations |
+| Registered ML-DSA-87 key | Required for the dedicated EVM publisher's native hybrid authorization |
+| `scripts/window.ts` hybrid EVM window | `onchain/scripts/window.ts` opens a native hybrid-signed EVM authorization window; the hosted attestation worker uses the corresponding SDK workflow |
+| Testnet configuration | Diana EVM chain ID `9800`, with the attestation contract deployed |
+| `Counter` example | Retained as the official **reference example only**; our product uses `QoreSentinelAttestation`, not `Counter` |
+
+**Two recorded attestation milestones:** our first confirmed **CLI-published** report digest `0xf64c18db2d4beeeb35c97976fc2ea8b28dd3ffee8a716fdc91c12a6768e2b0a7` was anchored in EVM tx `0xb459bf705f905e584f57e76f604373e29fca51a95892f76421b12e7eec24c3fe` (block `10857269`, observed 27 November 2026, 15:45:03 UTC). The later **UI-requested** report digest `0x5dad307f63853af2af9590c2ac3656895e1e64385603c60937264d11d653039f` was anchored in tx `0x4ba2f6d45ce7afe5a0eef16c34f820d4528a29149890633860e38e79e9f2a958` (28 November 2026). These are different report digests.
+
+**Verified hybrid/on-chain activity:** the publisher's native hybrid EVM authorization-window transaction `B8F95A264E7B9CAA9F4B2D8CE60ECBEDAB238AF6315580CB93813FE0DCC17B42` was checked for QoreChain-reported hybrid verification (`PQCHybridSignature` and `pqc_hybrid_verify=verified`). A later **UI-requested** SHA-256 report attestation was confirmed in EVM transaction `0x4ba2f6d45ce7afe5a0eef16c34f820d4528a29149890633860e38e79e9f2a958` on 28 November 2026. The native transaction is **deployment-era evidence**, not claimed to be the separate window-opening transaction for that later UI request. QoreX native wallet authentication is a separate, user-approved hybrid-verification flow.
+
+See [`onchain/README.md`](onchain/README.md#official-scaffolder-and-active-onchain-implementation) for a full mapping, safe commands, and evidence. Keeping the generated starter improves inspectability; final competition acceptance is determined by the hackathon judges.
 
 ## Architecture
 
