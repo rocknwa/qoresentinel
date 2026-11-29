@@ -188,16 +188,13 @@ The Next.js frontend manages navigation, contract submission, wallet interaction
 | [`onchain/`](onchain/README.md) | Deployed Solidity attestation contract, Hardhat tests, hybrid-window scripts, deployment instructions and on-chain evidence. |
 
 
-## Roadmap: Claude-powered auditing and QoreChain mainnet
+## Roadmap: mainnet migration, Claude API and continuous security
 
-QoreSentinel's next stage is to take the **working end-to-end Diana testnet application** toward a production-ready mainnet service. Current feature completion on testnet should not be confused with mainnet deployment or guaranteed audit accuracy.
+QoreSentinel already works end-to-end on Diana testnet. Its next release phase combines **QoreChain mainnet migration with paid Anthropic Claude API integration**: the twelve specialist agents and final judge will move from the free-tier models used by the testnet MVP to Claude as the primary inference provider **when launching on mainnet**, alongside strengthened audit validation, contract review, key management, billing and production operations. The Anthropic adapter exists in the codebase; the paid-Claude production rollout is not yet enabled.
 
-1. **Upgrade AI inference to Anthropic Claude.** Move the specialist agents and final judge from the currently used free-tier inference endpoints to a supported, paid **Claude API** model as the primary provider. The backend already has an Anthropic adapter; production adoption includes updating the model/API integration, configuring credentials and limits, and benchmarking against the existing free-provider pipeline.
-2. **Increase audit reliability.** Benchmark against known vulnerable and fixed Solidity contracts, strengthen false-positive filtering, add reproducible exploit tests and regression cases, and introduce a second-pass review for high-severity findings. Keep the reported evidence separate from independently verified exploits.
-3. **Harden the application for production.** Perform independent security review of the API, wallet authentication, smart contracts, on-chain publication worker and payment flow; upgrade publisher key custody and observability; run stress, recovery and end-to-end tests.
-4. **Migrate to QoreChain mainnet.** Validate QoreX and hybrid-signing behavior on mainnet, deploy and verify a new production attestation contract, configure network-specific RPCs, addresses, fees and explorers, and transition wallet, subscription and payment flows away from testnet-only faucet and fUSD assumptions. Publish new mainnet evidence only after successful verification.
+**After mainnet**, the roadmap expands beyond on-demand auditing to **automated fuzzing and invariant testing**, **security checks of deployed live contracts**, **authorized GitHub repository and pull-request scans**, and **proactive vulnerability and contract-change alerts**. These capabilities are planned, not currently deployed.
 
-**Full implementation roadmap:** [ROADMAP.md](ROADMAP.md). No mainnet deployment or Claude-powered production audit is claimed as complete today.
+**Full implementation roadmap:** [ROADMAP.md](ROADMAP.md). Neither mainnet deployment nor a paid Claude-powered production audit is claimed as complete today.
 
 ## Security and access
 
