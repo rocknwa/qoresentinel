@@ -12,44 +12,45 @@
 
 The application is operational as a **testnet MVP with a complete integrated user journey**. This does not mean every security finding is proven or that production deployment has already occurred.
 
-## Phase 1 — Claude API as the primary audit engine
+## Phase 1 — QoreChain mainnet migration and Claude API integration
 
-**Planned, not yet deployed as the primary production model.**
+**One coordinated mainnet release.** QoreSentinel's Diana testnet MVP continues using the currently configured cost-conscious/free-tier models. Because Claude API inference is paid, **the planned upgrade to Anthropic Claude as the primary audit provider is coupled to mainnet migration**, rather than being introduced as an additional testnet operating cost. Neither the paid-Claude rollout nor a QoreChain mainnet deployment is claimed as complete.
 
-- Replace reliance on current free-tier inference providers with the paid **Anthropic Claude API** for the twelve specialists and final judge.
-- Upgrade the existing Anthropic adapter to a currently supported Claude model and verify request formats, response handling, token budgets, timeout behavior and fallback policy.
-- Track model version, token consumption, provider errors, cost and latency; protect provider credentials server-side.
-- Compare Claude-generated findings with the current pipeline on a reproducible benchmark set; track false positives, missed bugs, severity agreement and evidence quality.
-- Add reproducible proof-of-concept and regression tests for material findings, plus a secondary review path for critical/high claims.
+### Mainnet AI auditing and quality
 
-**Exit milestone:** Measured improvement in audit quality and a reliable, cost-controlled paid-model workflow. Claude integration alone does not guarantee secure or correct audits.
+- Move the twelve specialist agents and final judge to the **paid Anthropic Claude API** for production audits at mainnet launch.
+- Upgrade and validate the existing Anthropic adapter with a currently supported Claude model, response handling, timeouts, token budgets, provider failover and secure server-side credentials.
+- Introduce model-level cost/usage controls and benchmark against known vulnerable and fixed Solidity contracts, tracking false positives, missed findings, severity agreement and evidence quality.
+- Require stronger review and reproducible exploit evidence for material security claims; model output alone must not be treated as proof of exploitability.
 
-## Phase 2 — Production security and reliability
+### Mainnet infrastructure and security
 
-- Independent review of wallet authentication, wallet-scoped API authorization, Solidity source ingestion, billing logic and deployed attestation contract.
-- Production-grade signer/key management for the attestation publisher; prevent testnet development keys or recovery codes from being carried into production.
-- Load tests, background job recovery, rate limiting, observability and operational incident handling.
-- Verified backup and recovery procedures for persistent project, audit and subscription records.
-- End-to-end regression coverage for contract submissions, report access, PQC scans, hybrid verification, attestations and payments.
+- Review wallet authentication, ownership checks, payment processing, report publication and the attestation Solidity contract before mainnet use.
+- Replace disposable testnet publisher credentials with production-grade key custody, restricted publisher permissions and operational safeguards.
+- Validate QoreX, native hybrid signing, EVM authorization windows, RPCs and transaction verification for the intended QoreChain mainnet network.
+- Deploy and verify a **separate mainnet attestation contract** and publish its actual address and transaction evidence only after successful deployment.
+- Update chain-specific addresses, fees, confirmation rules, explorers, wallet prompts, payment assets, pricing and treasury; remove reliance on testnet faucet and testnet fUSD assumptions.
+- Complete load, security, recovery and end-to-end regression testing; publish deployment and rollback procedures, and keep testnet and mainnet histories distinct.
 
-**Exit milestone:** Documented security review results, passing integration tests and an operational readiness checklist.
+**Exit milestone:** A security-reviewed, operational QoreChain mainnet release with paid Claude as the primary auditing provider and measured improvements in audit quality.
 
-## Phase 3 — QoreChain mainnet migration
+## Phase 2 — Fuzzing, automated contract and GitHub security monitoring
 
-- Validate QoreX compatibility, native hybrid signing, authorization windows and RPC behavior on the intended QoreChain mainnet before production rollout.
-- Deploy and verify a **new mainnet attestation contract** with production publisher permissions and separately documented contract addresses and transaction evidence.
-- Move network-specific settings—RPC endpoints, EVM chain ID, native denominations, explorers, fees, transaction confirmations and wallet-network prompts—from Diana testnet to mainnet as appropriate.
-- Replace testnet-only faucet assumptions and confirm the real mainnet payment asset, pricing, treasury and settlement policies before enabling paid subscriptions.
-- Run the complete workflow against mainnet-safe fixtures, verify on-chain reads/writes and protect existing testnet history from accidental cross-network mixing.
-- Publish deployment notes, rollback/recovery procedures and security disclosures.
+**Future expansion after the mainnet release.** Extend QoreSentinel from on-demand audits into continuously monitored smart-contract security workflows.
 
-**Exit milestone:** An independently reviewed, auditable and operational QoreChain mainnet release. **Mainnet is a future milestone; QoreSentinel currently runs on Diana testnet.**
+- **Automated fuzzing and invariant tests:** Generate and run Solidity fuzz/property-based test campaigns, exercise transaction sequences and edge cases, reproduce potential exploits and connect failing test cases to relevant audit findings.
+- **Live deployed-contract checks:** Let users register deployed contract addresses and networks; retrieve available verified source and bytecode, periodically reanalyze changes and monitor proxy implementation upgrades or other contract changes when detectable.
+- **GitHub smart-contract security checks:** With explicit repository authorization, scan Solidity code in connected GitHub repositories on relevant commits, pull requests or scheduled checks; compare results against earlier scans to surface newly introduced vulnerabilities.
+- **Actionable security alerts:** Notify project owners when new high-priority findings, suspicious contract changes or significant security regressions are detected. Support severity-based filtering, deduplication, alert history and user-controlled notification channels.
+- **Reproducible evidence:** Attach source/commit or contract-version references and test evidence to findings, distinguishing unverified model suggestions from reproducible issues.
 
-## Phase 4 — Post-launch development
+**Exit milestone:** Opt-in continuous security checks with reproducible results and actionable alerts. Monitoring does not guarantee detection of every vulnerability.
+
+## Phase 3 — Broader security intelligence and developer experience
 
 - Improve cross-model finding consistency, developer remediation guidance and audit reproducibility.
-- Extend PQC inventory coverage and track cryptographic migration status over time.
-- Expand operational monitoring, API performance and user-facing reporting based on verified usage.
+- Expand PQC inventory coverage and track cryptographic migration progress over time.
+- Enhance reporting, integration ergonomics and operational resilience based on verified production usage.
 
 No fixed launch date is promised. Roadmap priorities are subject to testing, security review, provider availability and QoreChain network readiness.
 
