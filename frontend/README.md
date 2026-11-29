@@ -105,6 +105,15 @@ The adjoining **QoreChain hybrid-signature evidence** panel is intentionally dis
 
 The wallet's broadcast hash can be retained against an intent so an interrupted checkout can be resumed. The backend verifies the on-chain settlement before activating Pro. **Transaction History** distinguishes verified authentication, proof and subscription activity recorded for the wallet.
 
+## End-to-end testnet status and video
+
+QoreSentinel's frontend is **fully connected to the deployed backend and Diana testnet** for its core user journey: QoreX connection and native wallet authentication, Solidity project ingestion, queued twelve-specialist analysis, report viewing and saved audit history, QoreScan PQC scanning with CBOM exports, and user-requested audit-report attestation with confirmed on-chain status. The wallet UX also supports extension-install prompts, low-balance faucet guidance, and network/unlock handling. Server-verified testnet fUSD billing and usage controls are part of the integrated workspace.
+
+The automated report-attestation journey was exercised successfully through the actual UI on 28 November 2026 (transaction evidence above). This is a **working end-to-end testnet dApp**, not a mockup and not a statement of mainnet readiness.
+
+**Demo:** https://youtu.be/CSMvaQGLfg0  
+**Next stage:** [Claude API adoption and QoreChain mainnet roadmap](../ROADMAP.md).
+
 ## Navigation
 
 | Route | Screen |

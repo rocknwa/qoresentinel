@@ -97,4 +97,4 @@ npm run typecheck
 * Public digests can link otherwise private reports when their content is already known; do not publish sensitive source or report material.
 * Contract reads via `eth_call` are free and need no EVM window. Contract deployments and writes require a live window opened with a hybrid native transaction.
 * Hashing uses SHA-256 of raw report UTF-8 bytes. Export without normalisation to reproduce the digest.
-* Testnet contracts and QOR have no real-world financial value. No mainnet deployment is intended.
+* The current contract and transaction evidence are **testnet-only**; no QoreSentinel attestation contract is claimed as deployed on mainnet. A separately reviewed and configured **mainnet deployment is planned**, subject to the security and migration milestones in [ROADMAP.md](../ROADMAP.md).

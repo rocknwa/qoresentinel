@@ -9,7 +9,16 @@ With **12 specialist security agents and a final judge**, QoreSentinel analyzes 
 From source submission to security reporting, cryptographic inventory, and on-chain verification, QoreSentinel gives builders a connected view of their contracts.
 
 **Application:** https://qoresentinel.vercel.app  
-**Network:** QoreChain Diana testnet (`qorechain-diana`, EVM chain ID `9800`)
+**Network:** QoreChain Diana testnet (`qorechain-diana`, EVM chain ID `9800`)  
+**Demo video:** [QoreSentinel end-to-end walkthrough](https://youtu.be/CSMvaQGLfg0)
+
+## Current status: working end-to-end on Diana testnet
+
+**QoreSentinel is a functioning end-to-end dApp on QoreChain Diana testnet, not a static prototype.** The deployed Next.js workspace, FastAPI service, persistent PostgreSQL storage and QoreChain integrations are connected and operational. A completed wallet-authenticated audit was successfully requested and attested from the web interface, with its SHA-256 report digest confirmed on-chain on **28 November 2026** (transaction evidence below).
+
+A developer can connect QoreX (with install guidance when the extension is missing), handle wallet unlock or network selection, and follow low-balance faucet guidance; submit Solidity source; run the twelve-specialist audit with final synthesis; inspect and revisit the report and related discussion; run an independent QoreScan PQC inventory and export a CycloneDX 1.6 CBOM; and request an on-chain report attestation whose status is read back from Diana. The workspace also implements server-enforced audit entitlements and a testnet fUSD checkout path with on-chain payment verification.
+
+**This is end-to-end testnet functionality.** Mainnet migration, production-grade key custody, and the planned paid Claude-based inference upgrade are *next-stage roadmap items*, not features already deployed to mainnet. See [Roadmap](ROADMAP.md) for the migration and quality milestones.
 
 ## What QoreSentinel delivers
 
@@ -178,6 +187,14 @@ The Next.js frontend manages navigation, contract submission, wallet interaction
 | `backend/tests/` | Authentication, billing, job history, direct API authorization, PQC, wallet session, scanner and attestation regression tests. |
 | [`onchain/`](onchain/README.md) | Deployed Solidity attestation contract, Hardhat tests, hybrid-window scripts, deployment instructions and on-chain evidence. |
 
+
+## Roadmap: mainnet migration, Claude API and continuous security
+
+QoreSentinel already works end-to-end on Diana testnet. Its next release phase combines **QoreChain mainnet migration with paid Anthropic Claude API integration**: the twelve specialist agents and final judge will move from the free-tier models used by the testnet MVP to Claude as the primary inference provider **when launching on mainnet**, alongside strengthened audit validation, contract review, key management, billing and production operations. The Anthropic adapter exists in the codebase; the paid-Claude production rollout is not yet enabled.
+
+**After mainnet**, the roadmap expands beyond on-demand auditing to **automated fuzzing and invariant testing**, **security checks of deployed live contracts**, **authorized GitHub repository and pull-request scans**, and **proactive vulnerability and contract-change alerts**. These capabilities are planned, not currently deployed.
+
+**Full implementation roadmap:** [ROADMAP.md](ROADMAP.md). Neither mainnet deployment nor a paid Claude-powered production audit is claimed as complete today.
 
 ## Security and access
 

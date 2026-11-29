@@ -141,6 +141,12 @@ The service brings together three evidence streams: **specialist audit reports a
 For the user experience and navigation model, see the [QoreSentinel frontend](../frontend/README.md) and the [project overview](../README.md).
 
 
+## Production transition plan
+
+The API is integrated end-to-end with the live Diana testnet workspace, wallet-scoped projects, AI audit jobs, persistent reports, PQC inventory, and on-chain attestation. Its production roadmap is to make **Anthropic Claude API** the primary paid inference service in place of the free-tier providers used during the testnet MVP, add reproducible audit-quality checks, improve publisher key management and operational resilience, and reconfigure chain-verified operations for **QoreChain mainnet**. The Anthropic provider adapter already exists, but its paid primary-provider rollout is not claimed as completed.
+
+See [ROADMAP.md](../ROADMAP.md) and [AI usage disclosure](../AI_USAGE.md) for the milestones and current provider boundaries.
+
 ## Automated report attestations (Diana only)
 
 The authenticated audit results page includes **Request on-chain attestation**.
